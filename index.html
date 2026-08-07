@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    </head>
+<body>
+    <div>
+<input type="text" id="aluno">
+<input type="text" id="nota">
+<br>
+<button onclick="add()">adicionar</button>
+<button onclick="remover()">remover</button>
+<button onclick="anot()">alterar nota</button>
+<br><br>
+<button onclick="mediat()">Mostrar media da turma</button>                       
+<br><br>
+<button onclick="listt()">Mostrar lista da turma</button>           
+<br><br>
+<button onclick="aaprov()">Mostrar aprovados da turma</button>           
+</div>
+
+<div>
+<h2>Lista da Turma</h2>
+<p id="lista"></p>
+</div>
+
+<div>
+<h2>Aprovados</h2>
+<p id="trans"></p>
+</div>
+
+
+
+<script>
+//1ª div
+let media = 0;
+let alunoslist = [{nome: "lina", nota: 12}];
+
+function add(){
+  let aluno = document.getElementById("aluno").value;                                      
+  let nota = parseFloat(document.getElementById("nota").value);                     
+  
+  if(aluno == "" || aluno == null || nota == "" || nota == null || isNaN(nota)){
+    alert("preencha os dois campos")
+  }
+  else{
+  alunoslist.push({nome: aluno, nota: nota});
+  alunoslist.forEach(function(alunos){              
+  console.log(alunos.nome);
+});
+document.getElementById("aluno").value = "";           
+document.getElementById("nota").value = "";           
+}}
+
+function mediat(){
+  let somam = 0;
+  alunoslist.forEach(function(aluno){
+    somam += aluno.nota;
+});
+   media = somam / alunoslist.length;
+  alert("A media da turma é: " + media);
+}
+
+function listt(){
+  document.getElementById("lista").textContent = "";           
+  alunoslist.forEach(function(alunos){
+  document.getElementById("lista").innerHTML += alunos.nome + " - " + alunos.nota + "<br>";                     
+});
+}
+
+function aaprov(){
+  let aprov = alunoslist.filter((notaa) => notaa.nota >= 10);
+    document.getElementById("trans").innerHTML = "";
+  for(let i = 0; i < alunoslist.length; i++){
+  document.getElementById("trans").innerHTML += aprov[i].nome + "<br>";
+}
+}
+
+function remover() {
+    alunoslist.pop(document.getElementById("aluno").value);
+ 
+}
+
+function anot(){
+  let not = parseFloat(document.getElementById("nota").value);
+  let nop = document.getElementById("aluno").value;
+  let noa = alunoslist.findIndex((aluno) => aluno.nome === nop);
+  
+  if( not == "" || nop == "" || isNaN(not)){
+   alert ("preencha os dois campos");
+  }
+  
+  else{
+  if(noa !== -1){
+    alunoslist.forEach((alun) => {
+      if(alun.nome == nop){
+        alun.nota = not;
+      }
+    });
+     document.getElementById("aluno").value = "";
+      document.getElementById("nota").value = "";
+  }
+  else{
+    alert("nome não encontrado");
+  }
+}
+
+}
+</script>
+    </body>
+</html>
